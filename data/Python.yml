@@ -1,0 +1,40 @@
+- - Python
+  - What is Python?
+- - Python is a high-level, interpreted, general-purpose programming language known for its simplicity and readability
+  - What is the difference between is and ==?
+- - is Checks object identity (same memory location) and  == Checks value equality
+  - What are Python data types?
+- - Numeric int, float, complex,Sequence list, tuple, range,Text str,Set set, frozenset,Mapping dict,Boolean bool
+  - What is a dictionary in Python?
+- - Dictionary is a collection of key-value pairs
+  - What is a function in Python?
+- - A function is a block of reusable code defined using def
+  - What is a lambda function?
+- - Anonymous, single-expression function
+  - What is a class and object in Python?
+- - Python Class Blueprint for objects,Object Instance of a class
+  - What is inheritance?
+- - Allows a class to inherit attributes and methods from another class
+  - What is polymorphism in Python?
+- - Python polymorphism is Ability of objects to take multiple forms. Can be method overloading (via default args) or overriding
+  - What is encapsulation?
+- - Python encapsulation is Hiding private data using naming conventions (_private or __private)
+  - What is exception handling?
+- - Handling runtime errors using try-except-finally
+  - Difference between raise and assert
+- - Raise is Manually throw an exception,Assert is Check a condition; if False, raise AssertionError
+  - What is self in Python?
+- - Python Self is Refers to the current object instance of a class
+  - What is __init__ method?
+- - Python Constructor method that initializes object attributes
+  - Common built-in data handling functions
+- - len(), type(), sum(), min(), max(), sorted(), range()
+  - What is a Python module?
+- - Python file containing functions and variables
+  - What is a Python package?
+- - Python Collection of modules in a folder with __init__.py
+  - What is Python’s GIL?
+- - Global Interpreter Lock ensures only one thread executes Python bytecode at a time
+  - What is a decorator?
+- - A function that modifies another function without changing its code
+  - Thank You...!

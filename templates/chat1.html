@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Chatbot</title>
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/material-design-iconic-font@2.2.0/dist/css/material-design-iconic-font.min.css"/>
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(96,143,149,1) 0%, rgba(0,133,136,1) 9%, rgba(12,36,73,1) 52%, rgba(26,30,59,1) 100%);
+    }
+
+    .marvel-device {
+      width: 360px;
+      height: 100%;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      background: #f5f5f5;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .status-bar, .user-bar, .conversation, .conversation-compose {
+      width: 100%;
+    }
+
+    .status-bar {
+      background: #004e45;
+      color: white;
+      padding: 5px 10px;
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .user-bar {
+      background: #005e54;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .user-bar img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .conversation {
+      background: #efe7dd url("https://cloud.githubusercontent.com/assets/398893/15136779/4e765036-1639-11e6-9201-67e728e86f39.jpg") repeat;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 75%;
+      word-wrap: break-word;
+    }
+
+    .message.sent {
+      background: #e1ffc7;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .message.received {
+      background: white;
+      align-self: flex-start;
+      margin-right: auto;
+    }
+
+    .conversation-compose {
+      display: flex;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .conversation-compose input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .conversation-compose button {
+      background: #008a7c;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      margin-left: 5px;
+      border-radius: 5px;
+    }
+
+    .conversation-compose .btn-group {
+      display: flex;
+    }
+
+    .message-area {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="marvel-device">
+      <div class="status-bar" id="deviceTime">--:--</div>
+      <div class="user-bar">
+        <img src="static/images/te2.jpg" alt="Avatar" />
+        <div>
+          <div><strong>ChatBot</strong></div>
+          <div style="font-size:12px;">Online</div>
+        </div>
+      </div>
+      <div class="conversation" id="chatArea">
+        <!-- Messages will be appended here -->
+      </div>
+      <form class="conversation-compose" id="chatbot-form">
+        <input type="text" placeholder="Type a message" name="messageText" id="messageText" autocomplete="off" />
+        <div class="btn-group">
+          <button type="button" id="voiceBtn" title="Speak"><i class="zmdi zmdi-mic"></i></button>
+          <button type="submit" title="Send"><i class="zmdi zmdi-mail-send"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    // Time Display
+    function updateTime() {
+      const now = new Date();
+      const hours = now.getHours();
+      const mins = now.getMinutes();
+      const timeStr = `${hours % 12 || 12}:${mins.toString().padStart(2, '0')} ${hours >= 12 ? 'PM' : 'AM'}`;
+      document.getElementById('deviceTime').textContent = timeStr;
+    }
+    updateTime();
+    setInterval(updateTime, 60000);
+
+    const chatArea = document.getElementById("chatArea");
+
+    function appendMessage(text, sender = 'sent') {
+      const msg = document.createElement("div");
+      msg.className = "message " + sender;
+      msg.innerHTML = text;
+      chatArea.appendChild(msg);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    const synth = window.speechSynthesis;
+    const msg = new SpeechSynthesisUtterance();
+    msg.voice = synth.getVoices()[0] || null;
+    msg.rate = 1;
+    msg.pitch = 1;
+
+    // Submit
+    $('#chatbot-form').submit(function (e) {
+      e.preventDefault();
+      const message = $('#messageText').val().trim();
+      if (!message) return;
+
+      appendMessage(message, 'sent');
+      $('#messageText').val('');
+
+      $.ajax({
+        type: "POST",
+        url: "/ask",
+        data: { messageText: message },
+        success: function (response) {
+          const answer = response.answer || "Sorry, I couldn't understand that.";
+          appendMessage(answer, 'received');
+          msg.text = answer;
+          synth.speak(msg);
+        },
+        error: function () {
+          const errorMsg = "Sorry, there was an error.";
+          appendMessage(errorMsg, 'received');
+          msg.text = errorMsg;
+          synth.speak(msg);
+        }
+      });
+    });
+
+    // Voice Input (Web Speech API)
+    $('#voiceBtn').click(function () {
+      if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+        alert("Your browser does not support voice recognition.");
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        $('#messageText').val(transcript);
+        $('#chatbot-form').submit();
+      };
+
+      recognition.onerror = function (event) {
+        console.error('Speech recognition error:', event.error);
+        alert("Speech recognition error: " + event.error);
+      };
+
+      recognition.start();
+    });
+  </script>
+</body>
+</html>

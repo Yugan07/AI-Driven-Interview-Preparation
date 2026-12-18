@@ -1,0 +1,52 @@
+- - Android
+  - What is Android?
+- - Android is an open-source, Linux-based operating system developed by Google for mobile devices such as smartphones and tablets. It includes a middleware layer, key applications, and a runtime environment.
+  - What are the main components of Android?
+- - Activities,Services,Content Providers,Broadcast Receivers,Intents
+  - What is an Activity in Android?
+- - An Activity represents one screen with a user interface
+  - What is an Intent?
+- - Intent is used to start activities, services, or deliver broadcasts
+  - What is a Service?
+- - A service runs in the background to perform long-running tasks without a user interface.
+  - What is an APK?
+- - APK (Android Package Kit) is the package file format used by Android to distribute and install applications
+  - What is the AndroidManifest.xml file?
+- - It provides essential information about the app to the Android system
+  - What is Gradle in Android?
+- - Gradle is the build automation system used in Android Studio to compile, test, and package applications.
+  - What are resources in Android?
+- - Resources are external elements used in apps (layouts, strings, colors, images, etc.) stored in the res/ folder.
+  - What is the Android architecture?
+- - Linux Kernel,Libraries & Android Runtime,Application Framework,Applications
+  - What is a Fragment?
+- - A fragment is a reusable portion of the UI within an activity. It has its own lifecycle and can be combined for multi-pane layouts.
+  - Explain Activity Lifecycle
+- - onCreate(),onStart(),onResume(),onPause(),onStop(),onDestroy()
+  - What is ViewBinding and DataBinding?
+- - ViewBinding is Simplifies view access by generating binding classes.DataBinding is Binds UI components directly to data sources in XML.
+  - What is LiveData?
+- - LiveData is a lifecycle-aware data holder that automatically updates the UI when data changes.
+  - What is ViewModel in Android?
+- - ViewModel is part of the Architecture Components that stores UI-related data that survives configuration changes like screen rotations.
+  - What is Room Database?
+- - Room is a persistence library that provides an abstraction layer over SQLite for easier database access.
+  - What are Broadcast Receivers?
+- - They listen to system-wide events such as battery low, connectivity change, or custom app broadcasts.
+  - What is a RecyclerView?
+- - A RecyclerView is an advanced and flexible version of ListView used to display large lists efficiently with ViewHolder pattern.
+  - Explain MVVM architecture
+- - Model Data and business logic,View UI layer (Activity/Fragment),ViewModel Holds LiveData and communicates with Model
+  - What is Coroutine in Kotlin?
+- - Coroutines are lightweight threads used for asynchronous tasks like network calls without blocking the main thread.
+  - What is Dependency Injection (DI)?
+- - A design pattern that removes dependencies from classes.Popular libraries Hilt, Dagger, Koin.
+  - What is Jetpack Compose?
+- - Jetpack Compose is a modern toolkit for building native UIs using a declarative approach in Kotlin.
+  - What is WorkManager?
+- - A Jetpack component that schedules background tasks that need to run reliably, even after app restarts.
+  - What is ProGuard?
+- - ProGuard is a tool that shrinks, optimizes, and obfuscates code to make reverse engineering harder.
+  - What is Retrofit?
+- - Retrofit is a type-safe HTTP client for Android to handle REST APIs easily.
+  - Thank You...!

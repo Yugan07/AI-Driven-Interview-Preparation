@@ -1,0 +1,28 @@
+- - Php
+  - What is PHP?
+- - PHP (Hypertext Preprocessor) is a server-side scripting language designed for web development, but it can also be used as a general-purpose programming language
+  - What are the main features of PHP?
+- - Open-source and free,Platform independent,Easy to learn and use,Supports many databases (MySQL, PostgreSQL, etc.),Large community support,Integrates with HTML, CSS, and JavaScript,Strong support for OOP (Object-Oriented Programming)
+  - What are Superglobals in PHP?
+- - Superglobals are built-in variables that are accessible from anywhere in the script
+  - What are Sessions and Cookies?
+- - Session is Stores user information on the server for a specific user session.Cookie is Stores information on the client-side browser.
+  - What is a prepared statement and why is it used?
+- - A prepared statement is a feature used to execute the same SQL statement repeatedly with high efficiency and protection against SQL injection
+  - What is a namespace in PHP?
+- - Namespaces help organize and avoid name conflicts between classes or functions
+  - How can you prevent SQL injection in PHP?
+- - Use prepared statements,Validate and sanitize input,Never directly concatenate user input into SQL
+  - What are traits in PHP?
+- - Traits allow code reuse in multiple classes
+  - What is Composer in PHP?
+- - Composer is a dependency manager for PHP that handles libraries and package management
+  - Explain MVC architecture in PHP
+- - Model Handles data and business logic.View Handles user interface.Controller Handles input and connects model & view.
+  - What are PSR standards?
+- - PSR (PHP Standards Recommendation)
+  - What is OPCache in PHP?
+- - OPCache stores compiled PHP scripts in memory, improving performance by avoiding recompilation on every request.
+  - What are generators in PHP?
+- - Generators allow you to iterate over data without building the entire array in memory
+  - Thank You...!

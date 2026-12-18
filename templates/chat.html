@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+
+    <!-- Bootstrap & jQuery -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/speech-to-text@0.7.4/lib/index.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #001f3f, #0074D9, #39CCCC);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .panel {
+            background: #0d1b2a;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+        .panel-heading {
+            background: #1b263b !important;
+            color: #ffffff !important;
+            border-bottom: none;
+            text-align: center;
+            padding: 15px;
+            font-size: 18px;
+        }
+        .fixed-panel {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #0d1b2a;
+            color: #fff;
+            border-top: 1px solid #1b263b;
+            border-bottom: 1px solid #1b263b;
+        }
+        .media-list li {
+    display: flex;
+    width: 100%;
+}
+
+.media-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* User message on the right */
+.user-msg {
+    align-self: flex-end;
+    background: #2ecc71;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 20px 20px 0 20px;
+    max-width: 70%;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+}
+
+/* Bot message on the left */
+.bot-msg {
+    align-self: flex-start;
+    background: #1b263b;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 20px 20px 20px 0;
+    max-width: 70%;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+}
+.user-msg {
+    margin-left: auto;
+}
+
+.bot-msg {
+    margin-right: auto;
+}
+
+        .panel-footer {
+            background-color: #1b263b;
+            border-top: none;
+            padding: 10px 15px;
+        }
+        .input-group .form-control {
+            border-radius: 20px;
+            border: none;
+            padding: 10px 15px;
+        }
+        .input-group-btn .btn {
+            border-radius: 20px;
+            background: #0074D9;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+        .input-group-btn .btn:hover {
+            background: #39CCCC;
+            color: #001f3f;
+        }
+        .fixed-panel::-webkit-scrollbar { width: 8px; }
+        .fixed-panel::-webkit-scrollbar-thumb { background-color: #39CCCC; border-radius: 10px; }
+        h3 { color: white; margin-bottom: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <h3><strong>AI Interview</strong></h3>
+            <div class="col-md-6 col-md-offset-3">
+                <div id="chatPanel" class="panel panel-info">
+                    <div class="panel-heading">
+                        <strong> Talk with Me!(Start Train to Start Session)</strong>
+                    </div>
+                    <div class="panel-body fixed-panel">
+                        <ul class="media-list"></ul>
+                    </div>
+                    <div class="panel-footer">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Type your message..." id="messageText" autofocus />
+                            <span class="input-group-btn">
+                                <button class="btn btn-info" id="sendBtn">Send</button>
+                                <button class="btn btn-info" id="voiceBtn">🎤</button>
+                                <button class="btn btn-danger" id="clearBtn">🧹</button>
+                                <a class="btn btn-danger" href="/UserHome" role="button">Exit</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+$(function () {
+    // Speech Synthesis (Bot voice)
+    var synth = window.speechSynthesis;
+    var msg = new SpeechSynthesisUtterance();
+    msg.rate = 1;
+    msg.pitch = 1;
+
+    function setVoice() {
+        var voices = synth.getVoices();
+        if (voices.length > 0) msg.voice = voices[0];
+    }
+    setVoice();
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = setVoice;
+
+    // Scroll chat
+    function scrollChat() {
+        $(".fixed-panel").scrollTop($(".fixed-panel")[0].scrollHeight);
+    }
+
+    // Append messages
+    function appendMessage(text, type) {
+        var li = $('<li class="media"><div class="media-body"><div></div></div></li>');
+        li.find('div').first().addClass(type === 'user' ? 'user-msg' : 'bot-msg').text(text);
+        $(".media-list").append(li);
+        scrollChat();
+    }
+
+    // Send message
+    function sendMessage() {
+        var message = $("#messageText").val().trim();
+        if(!message) return;
+        appendMessage(message, 'user');
+        $("#messageText").val('');
+
+        $.ajax({
+            type: "POST",
+            url: "/ask",
+            data: { messageText: message },
+            success: function(response) {
+                var answer = response.answer || "Sorry, no response!";
+                appendMessage(answer, 'bot');
+                msg.text = answer;
+                synth.speak(msg);
+            },
+            error: function() {
+                appendMessage("Error: Unable to reach server.", 'bot');
+            }
+        });
+    }
+
+    // Event bindings
+    $("#sendBtn").click(sendMessage);
+    $("#messageText").keypress(function(e){ if(e.which === 13) sendMessage(); });
+    $("#clearBtn").click(function() { $(".media-list").html(''); });
+
+    // Voice input using Web Speech API
+    $("#voiceBtn").click(function () {
+        if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+            alert("Your browser does not support voice recognition.");
+            return;
+        }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = function (event) {
+            const transcript = event.results[0][0].transcript;
+            $('#messageText').val(transcript);
+            sendMessage(); // Use the same sendMessage function
+        };
+
+        recognition.onerror = function (event) {
+            console.error('Speech recognition error:', event.error);
+            alert("Speech recognition error: " + event.error);
+        };
+
+        recognition.start();
+    });
+});
+</script>
+
+
+</body>
+</html>

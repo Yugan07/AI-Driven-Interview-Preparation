@@ -1,0 +1,38 @@
+- - Java
+  - What is Java?
+- - Java is an object-oriented, platform-independent programming language
+  - What is JVM?
+- - JVM (Java Virtual Machine) Runs Java bytecode
+  - What is JRE?
+- - JRE (Java Runtime Environment) Provides JVM + libraries to run Java programs
+  - What is JDK?
+- - JDK (Java Development Kit) Provides JRE + tools to develop Java programs
+  - What are the main features of Java?
+- - Object-oriented, platform-independent, robust, multithreaded, secure, high performance
+  - What is the difference between JDK and JRE?
+- - JDK is for development, JRE is for running Java programs
+  - What is the difference between == and .equals()?
+- - == Compares memory references, .equals() Compares content.
+  - What is a Class and Object?
+- - Class Blueprint of objects,Object Instance of a class.
+  - What is inheritance?
+- - Inheritance allows a class to inherit properties and methods from another class
+  - What is polymorphism?
+- - Ability of an object to take multiple forms,Compile-time (method overloading),Runtime (method overriding)
+  - What is encapsulation?
+- - Wrapping data (variables) and methods into a single unit (class) and restricting access using access modifiers
+  - What is abstraction?
+- - Hiding internal implementation and showing only functionality using abstract classes or interfaces
+  - What is an interface?
+- - A blueprint of methods that a class must implement
+  - What are primitive and non-primitive data types?
+- - Primitive is int, float, double, char, boolean and Non-primitive is String, Array, Classes, Interfaces
+  - What is exception handling?
+- - Handling runtime errors using try-catch-finally blocks
+  - What is throw and throws?
+- - throw Used to explicitly throw an exception,throws Declares exception in method signature
+  - What is multithreading?
+- - Running multiple threads simultaneously to perform tasks concurrently
+  - What is a constructor?
+- - Special method with no return type used to initialize objects
+  - Thank You...!
